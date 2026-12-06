@@ -4,23 +4,23 @@ year: 2026
 repo: A2R-Lab__TAG-K
 url: https://github.com/A2R-Lab/TAG-K
 commit: 06f0c9d
-paper: TAG-K: Tail-Averaged Greedy Kaczmarz for Computationally Efficient and Performant Online Inertial Parameter Estimation
+paper: "TAG-K: Tail-Averaged Greedy Kaczmarz for Computationally Efficient and Performant Online Inertial Parameter Estimation"
 languages: Python, C++ (pybind11/Eigen), Jupyter
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/mini_exp1.py
 base_image: python:3.12-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: synthetic
 demo: pytest suite (128 tests) + two estimator examples + mini Exp-1 (closed-loop Crazyflie figure-8 with payload attach/drop, medium noise, 8 seeds x 9 estimators incl. TAG-K/RLS/KF) with per-update timing of C++ and Python backends
 run_command: docker build --progress=plain -t osrr/a2r-lab__tag-k:demo . && docker run --rm --name osrr_tagk osrr/a2r-lab__tag-k:demo
 result: success
-result_detail: pytest 128 passed; C++ backend built; mini Exp-1 8 seeds: TAG-K 3.1 us/update vs 17.8-18.1 us for RLS/KF (x5.8), param err 0.0019 vs RLS 0.035-0.091 / KF 0.0014, 2/8 TAG-K trials aborted; [demo] RESULT: PASS
+result_detail: "pytest 128 passed; C++ backend built; mini Exp-1 8 seeds: TAG-K 3.1 us/update vs 17.8-18.1 us for RLS/KF (x5.8), param err 0.0019 vs RLS 0.035-0.091 / KF 0.0014, 2/8 TAG-K trials aborted; [demo] RESULT: PASS"
 fixes: none needed upstream; added Dockerfile with cmake+Eigen for the optional C++ backend; wrote headless mini Exp-1 benchmark (parallel trials) because the paper scripts run 100 trials x many configs and import a missing script path
 image_size: 932 MB
 build_minutes: 2
 work_minutes: 45
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
