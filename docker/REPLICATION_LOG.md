@@ -78,7 +78,8 @@ Examples: `compare_kaczmarz.py` ranks TAGK first (error 0.059) among 14 Kaczmarz
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2026/repos/A2R-Lab__TAG-K
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/A2R-Lab__TAG-K.git
+cd A2R-Lab__TAG-K
 docker build --progress=plain -t osrr/a2r-lab__tag-k:demo .
 docker run --rm --name osrr_tagk osrr/a2r-lab__tag-k:demo
 # more trials / other noise: -e DEMO_SEEDS=16 -e DEMO_NOISE=high -e DEMO_WORKERS=12 ; skip pytest: -e DEMO_SKIP_TESTS=1
